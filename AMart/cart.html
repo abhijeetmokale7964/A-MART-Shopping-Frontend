@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛒 SHOP</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cart.html">Cart</a></li>
+    </ul>
+</nav>
+
+<div class="product-container" id="cart-items"></div>
+<h2 style="text-align:center;">Total: $<span id="total-price">0.00</span></h2>
+
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const container = document.getElementById("cart-items");
+    const totalPriceEl = document.getElementById("total-price");
+
+    container.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = "<h3 style='text-align:center;'>Your cart is empty</h3>";
+        totalPriceEl.textContent = "0.00";
+        return;
+    }
+
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+        container.innerHTML += `
+            <div class="product-card">
+                <img src="${item.image}" alt="${item.name}">
+                <h3>${item.name}</h3>
+                <p class="price">$${item.price.toFixed(2)}</p>
+                <p>Quantity: ${item.quantity}</p>
+            </div>
+        `;
+    });
+
+    totalPriceEl.textContent = total.toFixed(2);
+}
+
+loadCart();
+</script>
+
+</body>
+</html>
